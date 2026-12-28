@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Ritmo",
+    "slug": "ritmo",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "scheme": "ritmo",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "br.ritmo.app"
+    },
+    "android": {
+      "package": "br.ritmo.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F6F5F2"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-web-browser"
+    ],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F5F2"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "SUBSTITUIR-APOS-EAS-INIT"
+      }
+    }
+  }
+}
