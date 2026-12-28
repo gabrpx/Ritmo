@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
   Expense, PersonId, Receipt, Reminder, Route, ShoppingItem, ShoppingList, TabId,
-  addDays, dateKey, uid,
+  dateKey, uid,
 } from '../core/types';
 
 /**
@@ -14,7 +14,7 @@ import {
  * pushes/pulls by POLLING (15s + focus + manual). Conflict rule:
  * last-write-wins per row by server updated_at/version; a row with a
  * pending outbox entry is never overwritten by a pull. Without env vars
- * the app is fully functional in local/demo mode.
+ * the app is fully functional in local mode.
  */
 
 export type SyncStatus = 'local' | 'idle' | 'syncing' | 'error';
@@ -28,78 +28,15 @@ export interface OutboxEntry {
 }
 export interface BackendUser { id: string; email: string | null }
 
-const today = new Date();
-const d = (offset: number) => dateKey(addDays(today, offset));
-
-const seedReminders: Reminder[] = [
-  { id: 'r1', kind: 'event', title: 'Buscar Ana no quiosque', note: 'Levar a jaqueta dela.', assignee: 'gabriel', date: d(0), time: '19:00', remindBefore: '30 minutos antes', repeat: 'Toda sexta', place: 'Quiosque Encontro dos Amigos', subtasks: [{ id: 's1', title: 'Conferir o tanque da moto', done: true }, { id: 's2', title: 'Levar a jaqueta da Ana', done: false }], status: 'open', createdBy: 'ana', createdLabel: 'ontem, 22:14' },
-  { id: 'r2', kind: 'task', title: 'Pagar a internet', assignee: 'ana', date: d(0), time: '14:32', remindBefore: '1 hora antes', subtasks: [], status: 'done', createdBy: 'gabriel', createdLabel: 'segunda, 09:02', completedBy: 'ana', completedLabel: 'hoje, 14:32' },
-  { id: 'r3', kind: 'task', title: 'Fechar a lista do mercado', note: 'Falta revisar o hortifruti.', assignee: 'gabriel', date: d(0), subtasks: [{ id: 's3', title: 'Revisar hortifruti', done: false }, { id: 's4', title: 'Conferir limpeza', done: true }], status: 'open', createdBy: 'ana', createdLabel: 'hoje, 08:40' },
-  { id: 'r4', kind: 'task', title: 'Separar roupa da academia', assignee: 'gabriel', date: d(0), subtasks: [], status: 'open', createdBy: 'gabriel', createdLabel: 'hoje, 07:15' },
-  { id: 'r5', kind: 'task', title: 'Renovar assinatura de música', assignee: 'both', date: d(1), time: '09:00', remindBefore: '1 dia antes', repeat: 'Todo mês', subtasks: [], status: 'open', createdBy: 'gabriel', createdLabel: 'dia 20, 18:03' },
-  { id: 'r6', kind: 'task', title: 'Trocar o filtro do purificador', assignee: 'gabriel', date: d(-2), subtasks: [], status: 'open', createdBy: 'ana', createdLabel: 'semana passada' },
-  { id: 'r7', kind: 'event', title: 'Almoço na casa da mãe da Ana', assignee: 'both', date: d(3), time: '12:00', remindBefore: '2 horas antes', place: 'Campina Grande', subtasks: [{ id: 's5', title: 'Comprar sobremesa', done: false }], status: 'open', createdBy: 'ana', createdLabel: 'ontem, 20:11' },
-  { id: 'r8', kind: 'task', title: 'Organizar a despensa', assignee: 'ana', date: null, subtasks: [], status: 'open', createdBy: 'ana', createdLabel: 'hoje, 10:22' },
-  { id: 'r9', kind: 'task', title: 'Regar as plantas da varanda', assignee: 'ana', date: d(0), time: '08:00', repeat: 'Dia sim, dia não', subtasks: [], status: 'done', createdBy: 'ana', createdLabel: 'ontem, 21:00', completedBy: 'ana', completedLabel: 'hoje, 08:05' },
-  { id: 'r10', kind: 'task', title: 'Conferir a pressão dos pneus', assignee: 'gabriel', date: d(2), time: '07:30', subtasks: [], status: 'open', createdBy: 'gabriel', createdLabel: 'hoje, 06:50' },
-];
-
+// Empty start (Gabriel, 27/12/2026): no demo/seed data. The app begins
+// blank; everything shown was created by the user and syncs to Supabase.
+// Lists are empty containers only. Catalog (247 products) lives in
+// catalogo.json and is reference data, not user data.
 const seedLists: ShoppingList[] = [
   { id: 'mercado', name: 'Mercado' },
   { id: 'farmacia', name: 'Farmácia' },
   { id: 'casa', name: 'Casa' },
 ];
-
-const it = (partial: Partial<ShoppingItem> & Pick<ShoppingItem, 'id' | 'name' | 'category'>): ShoppingItem => ({
-  listId: 'mercado', quantity: 1, unit: 'un', status: 'missing', addedBy: 'ana', purchaseCount: 0, ...partial,
-});
-
-const seedItems: ShoppingItem[] = [
-  it({ id: 'i1', name: 'Cenoura', category: 'Hortifruti', unit: 'kg', note: 'Escolher as mais firmes', lastPriceCents: 649, lastStore: 'Mercado Bom Preço', lastBoughtLabel: '20 dez', purchaseCount: 4 }),
-  it({ id: 'i2', name: 'Batata', category: 'Hortifruti', unit: 'kg', quantity: 2, addedBy: 'gabriel', lastPriceCents: 799, lastStore: 'Mercado Bom Preço', lastBoughtLabel: '20 dez', purchaseCount: 6 }),
-  it({ id: 'i3', name: 'Tomate', category: 'Hortifruti', unit: 'kg', status: 'in_cart' }),
-  it({ id: 'i4', name: 'Banana', category: 'Hortifruti', unit: 'dz', status: 'in_cart', addedBy: 'gabriel' }),
-  it({ id: 'i5', name: 'Alface', category: 'Hortifruti', status: 'in_cart' }),
-  it({ id: 'i6', name: 'Arroz', category: 'Mercearia', unit: 'kg', quantity: 5, addedBy: 'gabriel', lastPriceCents: 2890, lastStore: 'Atacadão', lastBoughtLabel: '06 dez', purchaseCount: 3 }),
-  it({ id: 'i7', name: 'Feijão carioca', category: 'Mercearia', unit: 'kg', quantity: 2 }),
-  it({ id: 'i8', name: 'Creme de leite', category: 'Mercearia', quantity: 3, lastPriceCents: 379, lastStore: 'Mercado Bom Preço', lastBoughtLabel: '20 dez', purchaseCount: 5 }),
-  it({ id: 'i9', name: 'Café', category: 'Mercearia', unit: 'pct', status: 'in_cart', addedBy: 'gabriel' }),
-  it({ id: 'i10', name: 'Leite', category: 'Frios e laticínios', unit: 'L', quantity: 6, status: 'in_cart' }),
-  it({ id: 'i11', name: 'Ovos', category: 'Frios e laticínios', unit: 'dz', quantity: 2, status: 'in_cart' }),
-  it({ id: 'i12', name: 'Queijo coalho', category: 'Frios e laticínios', unit: 'kg', addedBy: 'gabriel' }),
-  it({ id: 'i13', name: 'Peito de frango', category: 'Frios e laticínios', unit: 'kg', quantity: 2 }),
-  it({ id: 'i14', name: 'Amaciante', category: 'Limpeza', unit: 'L', quantity: 2, lastPriceCents: 1699, lastStore: 'Mercado Bom Preço', lastBoughtLabel: '13 dez', purchaseCount: 2 }),
-  it({ id: 'i15', name: 'Detergente', category: 'Limpeza', quantity: 3, status: 'in_cart' }),
-  it({ id: 'i16', name: 'Vassoura', category: 'Casa e utilidades', addedBy: 'gabriel' }),
-  it({ id: 'i17', name: 'Pegador de roupa', category: 'Casa e utilidades', unit: 'pct' }),
-  it({ id: 'i18', name: 'Papel higiênico', category: 'Higiene e beleza', unit: 'pct', status: 'in_cart' }),
-  it({ id: 'i19', name: 'Pão francês', category: 'Padaria', unit: 'un', quantity: 10 }),
-  it({ id: 'i20', name: 'Água mineral', category: 'Bebidas', unit: 'L', quantity: 5, addedBy: 'gabriel' }),
-  it({ id: 'i21', name: 'Protetor solar', category: 'Farmácia', listId: 'farmacia' }),
-  it({ id: 'i22', name: 'Analgésico', category: 'Farmácia', listId: 'farmacia', addedBy: 'gabriel' }),
-  it({ id: 'i23', name: 'Lâmpada', category: 'Casa e utilidades', listId: 'casa', quantity: 2, addedBy: 'gabriel' }),
-];
-
-/**
- * Simulated receipt extraction for v1 demo. The real flow (photo/QR ->
- * vision AI in an Edge Function -> this same review screen) is backend
- * phase. Totals reconcile exactly; nothing saves without confirmation.
- */
-const seedReceipt: Receipt = {
-  id: 'nf1',
-  store: 'Mercado Bom Preço',
-  dateLabel: 'hoje, 18:42',
-  status: 'pending_review',
-  items: [
-    { name: 'Cenoura', quantity: 1, unit: 'kg', unitPriceCents: 689, totalCents: 689, match: 'listed', itemId: 'i1', confidence: 0.98 },
-    { name: 'Creme de leite', quantity: 3, unit: 'un', unitPriceCents: 399, totalCents: 1197, match: 'listed', itemId: 'i8', confidence: 0.97 },
-    { name: 'Amaciante', quantity: 2, unit: 'L', unitPriceCents: 1749, totalCents: 3498, match: 'listed', itemId: 'i14', confidence: 0.94 },
-    { name: 'Batata', quantity: 2, unit: 'kg', unitPriceCents: 829, totalCents: 1658, match: 'listed', itemId: 'i2', confidence: 0.91 },
-    { name: 'Chocolate meio amargo', quantity: 2, unit: 'un', unitPriceCents: 899, totalCents: 1798, match: 'offlist', confidence: 0.89 },
-    { name: 'Vassoura', quantity: 1, unit: 'un', unitPriceCents: 0, totalCents: 0, match: 'notbought', itemId: 'i16', confidence: 1 },
-  ],
-  totalCents: 689 + 1197 + 3498 + 1658 + 1798,
-};
 
 interface RitmoState {
   onboarded: boolean;
@@ -140,7 +77,8 @@ interface RitmoState {
 const enqueue = (
   s: RitmoState, table: OutboxEntry['table'], op: OutboxEntry['op'], rowId: string, snapshot: unknown,
 ): Pick<RitmoState, 'outbox' | 'pendingSync'> => {
-  if (!s.householdId) return { outbox: s.outbox, pendingSync: s.online ? s.pendingSync : s.pendingSync + 1 };
+  // Always enqueue: rows created before login/offline push once a
+  // household exists (sync.pushOutbox waits for householdId).
   const entry: OutboxEntry = { id: uid(), table, op, rowId, snapshot, queuedAt: new Date().toISOString() };
   const outbox = [...s.outbox.filter((e) => !(e.table === table && e.rowId === rowId)), entry];
   return { outbox, pendingSync: outbox.length };
@@ -153,14 +91,11 @@ export const useRitmo = create<RitmoState>()(
       online: true,
       pendingSync: 0,
       modulesEnabled: { hoje: true, lembretes: true, compras: true, financeiro: false, academia: false },
-      reminders: seedReminders,
+      reminders: [],
       lists: seedLists,
-      items: seedItems,
-      receipts: [seedReceipt],
-      expenses: [
-        { id: 'e1', description: 'Mercado Bom Preço', amountCents: 16420, dateLabel: '20 dez', category: 'mercado' },
-        { id: 'e2', description: 'Atacadão', amountCents: 24860, dateLabel: '13 dez', category: 'mercado' },
-      ],
+      items: [],
+      receipts: [],
+      expenses: [],
       backendUser: null,
       householdId: null,
       outbox: [],
@@ -275,7 +210,7 @@ export const useRitmo = create<RitmoState>()(
           };
         }),
     }),
-    { name: 'ritmo-v1', storage: createJSONStorage(() => AsyncStorage), version: 2 },
+    { name: 'ritmo-v2', storage: createJSONStorage(() => AsyncStorage), version: 3 },
   ),
 );
 
