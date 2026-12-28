@@ -1,0 +1,24 @@
+# Render Blueprint — Ritmo
+# Deploy: Render Dashboard > New > Blueprint > connect the GitHub repo.
+# Free tier sleeps after ~15 min idle; first request wakes it (~30-60s).
+# The app polls /health + Supabase every 15s while open, which keeps it warm
+# during use. For 24/7 warm, upgrade the instance or add an external pinger.
+services:
+  - type: web
+    name: ritmo
+    runtime: node
+    plan: free
+    buildCommand: npm install && npx expo export --platform web
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # Public client vars baked into the web export at build time.
+      # Fill in the Render dashboard (sync: false = asked on deploy).
+      - key: EXPO_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: EXPO_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: EXPO_PUBLIC_RENDER_URL
+        sync: false
