@@ -20,7 +20,7 @@ export function MaisScreen() {
   const [showErrorDemo, setShowErrorDemo] = useState(false);
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
       <Text style={styles.h1}>Mais</Text>
 
       <Card>
