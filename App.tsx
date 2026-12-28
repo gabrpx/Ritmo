@@ -131,7 +131,10 @@ function TabBar() {
 
   return (
     <View style={{
-      position: 'absolute', left: 0, right: 0, bottom: Math.max(insets.bottom, 14),
+      // Web: fixed to the viewport (absolute anchors to the tall page and
+      // floats mid-screen — bug 27/12). Native: absolute in the shell.
+      position: Platform.OS === 'web' ? ('fixed' as 'absolute') : 'absolute',
+      left: 0, right: 0, bottom: Math.max(insets.bottom, 14),
       alignItems: 'center', zIndex: 40,
     }}>
       <View style={{
@@ -200,7 +203,7 @@ function QuickAddSheet() {
     if (mode === 'tarefa') {
       addReminder({ title: text.trim().replace(/^./, (c) => c.toUpperCase()) });
       setTab('lembretes');
-      showToast('Tarefa criada para hoje. Ana foi avisada.');
+      showToast('Tarefa criada para hoje.');
     } else {
       addItem({ name: text.trim().replace(/^./, (c) => c.toUpperCase()), listId: 'mercado', category: 'Mercearia' });
       setTab('compras');
@@ -281,10 +284,15 @@ function Shell() {
 
   const showTabs = onboarded && route.name === 'tabs';
   return (
-    <View style={{ flex: 1, backgroundColor: theme.bg }}>
+    <View style={{
+      flex: 1, backgroundColor: theme.bg,
+      // Web: lock shell to viewport height so inner ScrollViews scroll,
+      // not the page (page scroll dragged the tab bar mid-screen).
+      ...(Platform.OS === 'web' ? { height: '100dvh' as unknown as number, overflow: 'hidden' as const } : {}),
+    }}>
       <LivingBackground />
-      <View style={{ flex: 1, paddingTop: insets.top, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
-        <Animated.View key={route.name + tab + String(onboarded)} entering={FadeIn.duration(260)} style={{ flex: 1 }}>
+      <View style={{ flex: 1, minHeight: 0, paddingTop: insets.top, maxWidth: 560, width: '100%', alignSelf: 'center' }}>
+        <Animated.View key={route.name + tab + String(onboarded)} entering={FadeIn.duration(260)} style={{ flex: 1, minHeight: 0 }}>
           {content}
         </Animated.View>
       </View>
