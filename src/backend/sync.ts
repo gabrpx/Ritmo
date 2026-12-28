@@ -28,6 +28,7 @@ function rowFor(entry: OutboxEntry, householdId: string, userId: string): Record
       remind_before: r.remindBefore ?? null, recurrence_rule: r.repeat ?? null,
       place: r.place ?? null, list_name: r.listName ?? null, status: r.status,
       created_by: userId,
+      deleted_at: entry.op === 'delete' ? new Date().toISOString() : null,
     };
   }
   if (entry.table === 'shopping_items') {

@@ -1,10 +1,12 @@
 import { Bell, CalendarDays, Clock, History, MapPin, Repeat, Sparkles, User } from 'lucide-react-native';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
-import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import {
   Avatar, AvatarPair, Card, CheckCircle, EmptyState, Pill, Press, PrimaryButton, SectionLabel, Sheet, styles,
 } from '../../core/components';
+import { ITEM_ENTERING, ITEM_EXITING, LIST_LAYOUT } from '../../core/motion';
+import { SwipeableRow } from '../../core/SwipeableRow';
 import { theme } from '../../core/theme';
 import { Reminder, addDays, dateKey, people } from '../../core/types';
 import { useNav, useRitmo } from '../../data/store';
@@ -47,27 +49,49 @@ export function parseNatural(input: string): ParsedReminder {
   return { title: title || input.trim(), date, time, chips };
 }
 
-function ReminderRow({ reminder }: { reminder: Reminder }) {
+function ReminderRow({ reminder, showDivider = false }: { reminder: Reminder; showDivider?: boolean }) {
   const toggle = useRitmo((s) => s.toggleReminder);
+  const removeReminder = useRitmo((s) => s.removeReminder);
   const openReminder = useNav((s) => s.openReminder);
+  const showToast = useNav((s) => s.showToast);
   const done = reminder.status === 'done';
+
+  const handleToggle = () => toggle(reminder.id);
+  const handleRemove = () => {
+    removeReminder(reminder.id);
+    showToast('Lembrete removido.');
+  };
+
   return (
-    <Animated.View layout={LinearTransition.springify().damping(20)} entering={FadeIn.duration(300)}>
-      <View style={[styles.row, { paddingVertical: 10 }]}>
-        <CheckCircle done={done} onPress={() => toggle(reminder.id)} />
-        <Press onPress={() => openReminder(reminder.id)} containerStyle={styles.grow}>
-          <View>
-            <Text style={[styles.title, done && styles.strike]}>{reminder.title}</Text>
-            <Text style={styles.sub}>
-              {done && reminder.completedBy
-                ? `${people[reminder.completedBy].name} concluiu · ${reminder.completedLabel ?? ''}`
-                : [reminder.time, reminder.repeat, reminder.note].filter(Boolean).join(' · ') || 'Sem hora'}
-            </Text>
-          </View>
-        </Press>
-        {reminder.repeat ? <Repeat size={15} color={theme.faint} /> : null}
-        {reminder.assignee !== 'both' ? <Avatar person={reminder.assignee} size={28} /> : <AvatarPair size={28} />}
-      </View>
+    <Animated.View
+      layout={LIST_LAYOUT}
+      entering={ITEM_ENTERING}
+      exiting={ITEM_EXITING}
+      style={showDivider ? styles.hairline : undefined}
+    >
+      <SwipeableRow
+        onSwipeRight={handleToggle}
+        onSwipeLeft={handleRemove}
+        rightDone={done}
+        rightLabel={done ? 'Reabrir' : 'Concluir'}
+        leftLabel="Remover"
+      >
+        <View style={[styles.row, { paddingVertical: 10 }]}>
+          <CheckCircle done={done} onPress={handleToggle} />
+          <Press onPress={() => openReminder(reminder.id)} containerStyle={styles.grow}>
+            <View>
+              <Text style={[styles.title, done && styles.strike]}>{reminder.title}</Text>
+              <Text style={styles.sub}>
+                {done && reminder.completedBy
+                  ? `${people[reminder.completedBy].name} concluiu · ${reminder.completedLabel ?? ''}`
+                  : [reminder.time, reminder.repeat, reminder.note].filter(Boolean).join(' · ') || 'Sem hora'}
+              </Text>
+            </View>
+          </Press>
+          {reminder.repeat ? <Repeat size={15} color={theme.faint} /> : null}
+          {reminder.assignee !== 'both' ? <Avatar person={reminder.assignee} size={28} /> : <AvatarPair size={28} />}
+        </View>
+      </SwipeableRow>
     </Animated.View>
   );
 }
@@ -81,6 +105,7 @@ export function LembretesScreen() {
   const [segment, setSegment] = useState<(typeof segments)[number]>('Hoje');
   const [query, setQuery] = useState('');
   const [quick, setQuick] = useState('');
+  const quickInputRef = useRef<TextInput>(null);
   const todayKey = dateKey(new Date());
   const parsed = useMemo(() => (quick.trim().length > 2 ? parseNatural(quick) : null), [quick]);
 
@@ -92,7 +117,12 @@ export function LembretesScreen() {
     return true;
   });
   const overdue = visible.filter((r) => r.status === 'open' && r.date && r.date < todayKey);
-  const todayList = visible.filter((r) => r.date === todayKey).sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99'));
+  const todayList = visible
+    .filter((r) => r.date === todayKey)
+    .sort((a, b) => {
+      if (a.status !== b.status) return a.status === 'open' ? -1 : 1;
+      return (a.time ?? '99').localeCompare(b.time ?? '99');
+    });
   const noTime = visible.filter((r) => r.date === null && r.status === 'open');
   const upcoming = visible.filter((r) => r.date && r.date > todayKey).sort((a, b) => (a.date! + (a.time ?? '')).localeCompare(b.date! + (b.time ?? '')));
   const doneList = visible.filter((r) => r.status === 'done');
@@ -105,8 +135,10 @@ export function LembretesScreen() {
     showToast('Lembrete criado.');
   };
 
+  const focusQuickAdd = () => quickInputRef.current?.focus();
+
   return (
-    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <View style={styles.row}>
         <Text style={[styles.h1, styles.grow]}>Lembretes</Text>
         <Press onPress={() => go({ name: 'calendario' })} accessibilityLabel="Abrir calendário do mês">
@@ -167,6 +199,7 @@ export function LembretesScreen() {
         <View style={[styles.row, { gap: 8 }]}>
           <Sparkles size={17} color={theme.graphite} />
           <TextInput
+            ref={quickInputRef}
             value={quick} onChangeText={setQuick}
             placeholder="Ex.: pagar internet dia 29 às 9h"
             placeholderTextColor={theme.faint}
@@ -191,18 +224,25 @@ export function LembretesScreen() {
           {overdue.length > 0 && (
             <Card>
               <SectionLabel color={theme.red}>Atrasado</SectionLabel>
-              {overdue.map((r) => <ReminderRow key={r.id} reminder={r} />)}
+              {overdue.map((r, idx) => <ReminderRow key={r.id} reminder={r} showDivider={idx > 0} />)}
             </Card>
           )}
           <Card>
             <SectionLabel>Hoje</SectionLabel>
-            {todayList.length ? todayList.map((r) => <ReminderRow key={r.id} reminder={r} />)
-              : <EmptyState title="Nada por aqui. Aproveita." subtitle="Nenhum lembrete para hoje. Crie um acima, em linguagem natural." />}
+            {todayList.length ? todayList.map((r, idx) => <ReminderRow key={r.id} reminder={r} showDivider={idx > 0} />)
+              : (
+                <EmptyState
+                  title="Nada por aqui. Aproveita."
+                  subtitle="Nenhum lembrete para hoje. Crie o primeiro em linguagem natural."
+                  actionLabel="Criar primeiro lembrete"
+                  onAction={focusQuickAdd}
+                />
+              )}
           </Card>
           {noTime.length > 0 && (
             <Card>
               <SectionLabel>Sem hora</SectionLabel>
-              {noTime.map((r) => <ReminderRow key={r.id} reminder={r} />)}
+              {noTime.map((r, idx) => <ReminderRow key={r.id} reminder={r} showDivider={idx > 0} />)}
             </Card>
           )}
         </>
@@ -210,24 +250,31 @@ export function LembretesScreen() {
       {segment === 'Próximos' && (
         <Card>
           <SectionLabel>Próximos dias</SectionLabel>
-          {upcoming.length ? upcoming.map((r) => (
-            <View key={r.id}>
+          {upcoming.length ? upcoming.map((r, idx) => (
+            <View key={r.id} style={idx > 0 ? styles.hairline : undefined}>
               <Text style={{ fontSize: 11.5, fontWeight: '800', color: theme.muted, marginTop: 8 }}>
                 {new Date(`${r.date}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}
               </Text>
               <ReminderRow reminder={r} />
             </View>
-          )) : <EmptyState title="Semana livre" subtitle="Nada agendado nos próximos dias." />}
+          )) : (
+            <EmptyState
+              title="Semana livre"
+              subtitle="Nada agendado nos próximos dias."
+              actionLabel="Agendar lembrete"
+              onAction={focusQuickAdd}
+            />
+          )}
         </Card>
       )}
       {segment === 'Listas' && (
         <Card>
           <SectionLabel>Listas</SectionLabel>
-          {['Casa', 'Trabalho', 'Mercado'].map((name) => {
+          {['Casa', 'Trabalho', 'Mercado'].map((name, idx) => {
             const count = reminders.filter((r) => r.status === 'open').length;
             return (
               <Press key={name} onPress={() => setSegment('Hoje')}>
-                <View style={[styles.row, { paddingVertical: 11 }]}>
+                <View style={[styles.row, { paddingVertical: 11 }, idx > 0 && styles.hairline]}>
                   <View style={{ width: 38, height: 38, borderRadius: 12, backgroundColor: theme.surfaceSoft, alignItems: 'center', justifyContent: 'center' }}>
                     <Bell size={18} color={theme.graphiteSoft} />
                   </View>
@@ -242,8 +289,15 @@ export function LembretesScreen() {
       {segment === 'Concluídos' && (
         <Card>
           <SectionLabel>Concluídos</SectionLabel>
-          {doneList.length ? doneList.map((r) => <ReminderRow key={r.id} reminder={r} />)
-            : <EmptyState title="Nada concluído ainda" subtitle="Quando vocês fecharem algo, aparece aqui com quem fez." />}
+          {doneList.length ? doneList.map((r, idx) => <ReminderRow key={r.id} reminder={r} showDivider={idx > 0} />)
+            : (
+              <EmptyState
+                title="Nada concluído ainda"
+                subtitle="Quando vocês fecharem algo, aparece aqui com quem fez."
+                actionLabel="Criar lembrete"
+                onAction={() => { setSegment('Hoje'); setTimeout(focusQuickAdd, 60); }}
+              />
+            )}
         </Card>
       )}
     </ScrollView>
@@ -267,7 +321,7 @@ export function ReminderDetailSheet() {
   const openReminder = useNav((s) => s.openReminder);
   const showToast = useNav((s) => s.showToast);
   const reminder = useRitmo((s) => s.reminders.find((r) => r.id === id));
-  const { toggleReminder, toggleSubtask, updateReminder } = useRitmo();
+  const { toggleReminder, toggleSubtask, updateReminder, removeReminder } = useRitmo();
   if (!reminder) return <Sheet visible={false} onClose={() => openReminder(null)}><View /></Sheet>;
   const assigneeLabel = reminder.assignee === 'both' ? 'Vocês dois' : people[reminder.assignee].name;
   const dateLabel = reminder.date
@@ -318,6 +372,11 @@ export function ReminderDetailSheet() {
             }} />
           </View>
         </View>
+        <PrimaryButton
+          secondary
+          label="Remover lembrete"
+          onPress={() => { removeReminder(reminder.id); openReminder(null); showToast('Lembrete removido.'); }}
+        />
       </ScrollView>
     </Sheet>
   );

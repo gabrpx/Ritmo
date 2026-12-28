@@ -1,5 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
+import { ritmoStorage } from './storage';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
   Expense, PersonId, Receipt, Reminder, Route, ShoppingItem, ShoppingList, TabId,
@@ -67,6 +67,7 @@ interface RitmoState {
   toggleReminder: (id: string, by?: PersonId) => void;
   addReminder: (r: Partial<Reminder> & { title: string }) => string;
   updateReminder: (id: string, patch: Partial<Reminder>) => void;
+  removeReminder: (id: string) => void;
   toggleSubtask: (reminderId: string, subtaskId: string) => void;
   addItem: (item: Partial<ShoppingItem> & { name: string; listId: string }) => string;
   updateItem: (id: string, patch: Partial<ShoppingItem>) => void;
@@ -159,6 +160,11 @@ export const useRitmo = create<RitmoState>()(
           const changed = reminders.find((r) => r.id === id);
           return { reminders, ...(changed ? enqueue(s, 'reminders', 'upsert', id, changed) : {}) };
         }),
+      removeReminder: (id) =>
+        set((s) => ({
+          reminders: s.reminders.filter((r) => r.id !== id),
+          ...enqueue(s, 'reminders', 'delete', id, s.reminders.find((r) => r.id === id) ?? { id }),
+        })),
       toggleSubtask: (reminderId, subtaskId) =>
         set((s) => {
           const reminders = s.reminders.map((r) =>
@@ -210,7 +216,7 @@ export const useRitmo = create<RitmoState>()(
           };
         }),
     }),
-    { name: 'ritmo-v2', storage: createJSONStorage(() => AsyncStorage), version: 3 },
+    { name: 'ritmo-v2', storage: createJSONStorage(() => ritmoStorage), version: 3 },
   ),
 );
 

@@ -2,12 +2,12 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
   Apple, Croissant, CupSoda, Home, Leaf, Milk, Package, PawPrint, Pill as PillIcon,
-  ShoppingBasket, Sparkles, SprayCan, Check, WifiOff, SearchX, TriangleAlert,
+  ShoppingBasket, Sparkles, SprayCan, Check, WifiOff, SearchX, TriangleAlert, CloudUpload,
 } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import Animated, {
-  Easing, FadeIn, FadeInDown, useAnimatedProps, useAnimatedStyle, useSharedValue,
+  Easing, FadeIn, FadeInDown, FadeOut, useAnimatedProps, useAnimatedStyle, useSharedValue,
   withRepeat, withSequence, withSpring, withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
@@ -20,6 +20,82 @@ export const haptic = (kind: 'tap' | 'success' | 'select' = 'tap') => {
   else if (kind === 'select') Haptics.selectionAsync().catch(() => {});
   else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
 };
+
+/**
+ * Subtle top sync indicator: stays completely hidden when online and synced,
+ * appearing and gently pulsing only when offline, syncing, errored, or when
+ * there are pending outbox items waiting to sync.
+ */
+export function SyncIndicator({
+  online,
+  pendingSync,
+  syncStatus,
+  householdId,
+}: {
+  online: boolean;
+  pendingSync: number;
+  syncStatus: 'local' | 'idle' | 'syncing' | 'error';
+  householdId: string | null;
+}) {
+  const hasPending = pendingSync > 0 && (!online || Boolean(householdId));
+  const visible = !online || hasPending || syncStatus === 'syncing' || syncStatus === 'error';
+  const pulse = useSharedValue(1);
+
+  useEffect(() => {
+    if (visible) {
+      pulse.value = withRepeat(
+        withSequence(
+          withTiming(0.35, { duration: 900, easing: Easing.inOut(Easing.ease) }),
+          withTiming(1, { duration: 900, easing: Easing.inOut(Easing.ease) }),
+        ),
+        -1,
+        false,
+      );
+    } else {
+      pulse.value = 1;
+    }
+  }, [visible, pulse]);
+
+  const dotAnim = useAnimatedStyle(() => ({ opacity: pulse.value }));
+
+  if (!visible) return null;
+
+  const isWarning = !online || syncStatus === 'error';
+  const label = !online
+    ? pendingSync > 0
+      ? `Sem conexão · ${pendingSync} na fila`
+      : 'Sem conexão · salvo no aparelho'
+    : syncStatus === 'error'
+      ? 'Falha na sincronia · tentando de novo'
+      : syncStatus === 'syncing'
+        ? 'Sincronizando…'
+        : `${pendingSync} ${pendingSync === 1 ? 'item pendente' : 'itens pendentes'}`;
+
+  return (
+    <Animated.View
+      entering={FadeIn.duration(220)}
+      exiting={FadeOut.duration(180)}
+      style={[
+        styles.syncPill,
+        isWarning ? styles.syncPillWarn : styles.syncPillNeutral,
+      ]}
+    >
+      <Animated.View
+        style={[
+          styles.syncDot,
+          { backgroundColor: isWarning ? theme.amber : theme.graphite },
+          dotAnim,
+        ]}
+      />
+      {!online ? (
+        <WifiOff size={12.5} color={theme.amber} strokeWidth={2.2} />
+      ) : hasPending ? (
+        <CloudUpload size={12.5} color={isWarning ? theme.amber : theme.graphiteSoft} strokeWidth={2.1} />
+      ) : null}
+      <Text style={[styles.syncText, isWarning && { color: theme.amber }]}>{label}</Text>
+    </Animated.View>
+  );
+}
 
 /** Warm living gradient: sand glow top-left, sage top-right, slow breathing shift. */
 export function LivingBackground() {
@@ -268,6 +344,36 @@ export const styles = StyleSheet.create({
   card: {
     backgroundColor: theme.surface, borderRadius: theme.radius.card, padding: 16, ...theme.shadow,
   },
+  syncPill: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 5,
+    borderRadius: 999,
+  },
+  syncPillNeutral: {
+    backgroundColor: 'rgba(236,233,226,0.9)',
+  },
+  syncPillWarn: {
+    backgroundColor: theme.amberSoft,
+  },
+  syncDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  syncText: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: theme.graphiteSoft,
+    letterSpacing: -0.1,
+  },
+  hairline: {
+    borderTopWidth: 0.5,
+    borderTopColor: 'rgba(58,58,60,0.12)',
+  },
   avatar: { alignItems: 'center', justifyContent: 'center' },
   check: { alignItems: 'center', justifyContent: 'center' },
   checkOpen: { borderWidth: 2, borderColor: '#D8D4CB', backgroundColor: 'transparent' },
@@ -277,7 +383,7 @@ export const styles = StyleSheet.create({
     fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: theme.muted,
     textTransform: 'uppercase', marginBottom: 8,
   },
-  empty: { alignItems: 'center', paddingVertical: 36, paddingHorizontal: 28, gap: 6 },
+  empty: { alignItems: 'center', paddingVertical: 30, paddingHorizontal: 22, gap: 6 },
   emptyTile: {
     width: 58, height: 58, borderRadius: 20, backgroundColor: theme.surfaceSoft,
     alignItems: 'center', justifyContent: 'center', marginBottom: 6,

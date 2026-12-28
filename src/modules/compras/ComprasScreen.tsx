@@ -1,11 +1,13 @@
-import { ChevronDown, ChevronRight, Minus, Plus, ScanLine, Store } from 'lucide-react-native';
-import React, { useMemo, useState } from 'react';
+import { ChevronDown, ChevronRight, Minus, Plus, ScanLine } from 'lucide-react-native';
+import React, { useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
-import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import catalog from '../../data/catalogo.json';
 import {
   Avatar, Card, CategoryTile, CheckCircle, EmptyState, Pill, Press, PrimaryButton, ProgressBar, SectionLabel, Sheet, styles,
 } from '../../core/components';
+import { ITEM_ENTERING, ITEM_EXITING, LIST_LAYOUT } from '../../core/motion';
+import { SwipeableRow } from '../../core/SwipeableRow';
 import { fmtBRL, normalize, theme } from '../../core/theme';
 import { ShoppingItem, people } from '../../core/types';
 import { useNav, useRitmo } from '../../data/store';
@@ -22,29 +24,51 @@ export function searchCatalog(query: string, limit = 6): CatalogProduct[] {
     .slice(0, limit);
 }
 
-function ItemRow({ item, large = false }: { item: ShoppingItem; large?: boolean }) {
+function ItemRow({ item, large = false, showDivider = false }: { item: ShoppingItem; large?: boolean; showDivider?: boolean }) {
   const updateItem = useRitmo((s) => s.updateItem);
+  const removeItem = useRitmo((s) => s.removeItem);
   const openItem = useNav((s) => s.openItem);
+  const showToast = useNav((s) => s.showToast);
   const inCart = item.status === 'in_cart' || item.status === 'bought';
+
+  const toggleCart = () => updateItem(item.id, { status: inCart ? 'missing' : 'in_cart' });
+  const handleRemove = () => {
+    removeItem(item.id);
+    showToast(`${item.name} removido da lista.`);
+  };
+
   return (
-    <Animated.View layout={LinearTransition.springify().damping(20)} entering={FadeIn.duration(280)}>
-      <View style={[styles.row, { paddingVertical: large ? 13 : 9 }]}>
-        <CheckCircle
-          done={inCart} size={large ? 34 : 28}
-          onPress={() => updateItem(item.id, { status: inCart ? 'missing' : 'in_cart' })}
-        />
-        <CategoryTile category={item.category} size={large ? 48 : 42} />
-        <Press onPress={() => openItem(item.id)} containerStyle={styles.grow}>
-          <View>
-            <Text style={[styles.title, large && { fontSize: 18 }, inCart && styles.strike]}>{item.name}</Text>
-            <Text style={styles.sub}>
-              {item.quantity} {item.unit} · {item.category}
-              {item.lastPriceCents ? ` · última vez ${fmtBRL(item.lastPriceCents)}` : ''}
-            </Text>
-          </View>
-        </Press>
-        <Avatar person={item.addedBy} size={26} />
-      </View>
+    <Animated.View
+      layout={LIST_LAYOUT}
+      entering={ITEM_ENTERING}
+      exiting={ITEM_EXITING}
+      style={showDivider ? styles.hairline : undefined}
+    >
+      <SwipeableRow
+        onSwipeRight={toggleCart}
+        onSwipeLeft={handleRemove}
+        rightDone={inCart}
+        rightLabel={inCart ? 'Voltar' : 'No carrinho'}
+        leftLabel="Remover"
+      >
+        <View style={[styles.row, { paddingVertical: large ? 13 : 9 }]}>
+          <CheckCircle
+            done={inCart} size={large ? 34 : 28}
+            onPress={toggleCart}
+          />
+          <CategoryTile category={item.category} size={large ? 48 : 42} />
+          <Press onPress={() => openItem(item.id)} containerStyle={styles.grow}>
+            <View>
+              <Text style={[styles.title, large && { fontSize: 18 }, inCart && styles.strike]}>{item.name}</Text>
+              <Text style={styles.sub}>
+                {item.quantity} {item.unit} · {item.category}
+                {item.lastPriceCents ? ` · última vez ${fmtBRL(item.lastPriceCents)}` : ''}
+              </Text>
+            </View>
+          </Press>
+          <Avatar person={item.addedBy} size={26} />
+        </View>
+      </SwipeableRow>
     </Animated.View>
   );
 }
@@ -55,6 +79,7 @@ export function ComprasScreen() {
   const [listId, setListId] = useState('mercado');
   const [query, setQuery] = useState('');
   const [showCart, setShowCart] = useState(false);
+  const inputRef = useRef<TextInput>(null);
   const suggestions = useMemo(() => searchCatalog(query), [query]);
   const listItems = items.filter((i) => i.listId === listId && i.status !== 'bought');
   const missing = listItems.filter((i) => i.status === 'missing');
@@ -129,6 +154,7 @@ export function ComprasScreen() {
 
       <View>
         <TextInput
+          ref={inputRef}
           value={query} onChangeText={setQuery} placeholder="Adicionar item…"
           placeholderTextColor={theme.faint} style={styles.input} returnKeyType="done" onSubmitEditing={addCustom}
         />
@@ -158,12 +184,17 @@ export function ComprasScreen() {
 
       {byCategory.length === 0 && inCart.length === 0 ? (
         <Card>
-          <EmptyState title="Lista vazia" subtitle="Busque no catálogo acima — são 247 produtos genéricos, sem marca." />
+          <EmptyState
+            title="Lista vazia"
+            subtitle="Busque no catálogo acima ou adicione o primeiro item desta lista."
+            actionLabel="Adicionar primeiro item"
+            onAction={() => inputRef.current?.focus()}
+          />
         </Card>
       ) : byCategory.map(([category, group]) => (
         <Card key={category}>
           <SectionLabel>{category}</SectionLabel>
-          {group.map((item) => <ItemRow key={item.id} item={item} />)}
+          {group.map((item, idx) => <ItemRow key={item.id} item={item} showDivider={idx > 0} />)}
         </Card>
       ))}
 
@@ -175,7 +206,7 @@ export function ComprasScreen() {
               <ChevronDown size={19} color={theme.muted} style={{ transform: [{ rotate: showCart ? '180deg' : '0deg' }] }} />
             </View>
           </Press>
-          {showCart && inCart.map((item) => <ItemRow key={item.id} item={item} />)}
+          {showCart && inCart.map((item, idx) => <ItemRow key={item.id} item={item} showDivider={idx > 0} />)}
         </Card>
       )}
     </ScrollView>
@@ -220,7 +251,7 @@ export function MercadoScreen({ listId }: { listId: string }) {
       ) : groups.map(([category, group]) => (
         <Card key={category}>
           <SectionLabel>{category}</SectionLabel>
-          {group.map((item) => <ItemRow key={item.id} item={item} large />)}
+          {group.map((item, idx) => <ItemRow key={item.id} item={item} large showDivider={idx > 0} />)}
         </Card>
       ))}
 

@@ -5,10 +5,12 @@ import { Dimensions, Platform, Text, TextInput, View } from 'react-native';
 import Animated, {
   FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSpring,
 } from 'react-native-reanimated';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
-  Card, DayRing, LivingBackground, Press, PrimaryButton, SectionLabel, Sheet, styles,
+  Card, DayRing, LivingBackground, Press, PrimaryButton, Sheet, styles,
 } from './src/core/components';
+import { SPRING_SNAPPY } from './src/core/motion';
 import { theme } from './src/core/theme';
 import { TabId } from './src/core/types';
 import { useNav, useRitmo } from './src/data/store';
@@ -125,7 +127,7 @@ function TabBar() {
   const activeIndex = tabs.findIndex((t) => t.id === tab);
   const x = useSharedValue(activeIndex * slot);
   useEffect(() => {
-    x.value = withSpring(activeIndex * slot, { damping: 22, stiffness: 240 });
+    x.value = withSpring(activeIndex * slot, SPRING_SNAPPY);
   }, [activeIndex, slot, x]);
   const indicator = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
@@ -307,8 +309,10 @@ function Shell() {
 
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <Shell />
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <Shell />
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
