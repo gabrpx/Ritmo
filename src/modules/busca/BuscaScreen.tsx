@@ -27,7 +27,7 @@ export function BuscaScreen() {
   const nothing = q && !foundReminders.length && !foundItems.length && !foundReceipts.length;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 12 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 12 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <View style={styles.row}>
         <Press onPress={back} accessibilityLabel="Voltar">
           <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.8)', alignItems: 'center', justifyContent: 'center', ...theme.shadow }}>
@@ -43,7 +43,7 @@ export function BuscaScreen() {
       />
       {!q && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {['internet', 'cenoura', 'mercado', 'Ana'].map((term) => (
+          {['mercado', 'farmácia', 'casa'].map((term) => (
             <Press key={term} onPress={() => setQuery(term)}>
               <Pill label={term} />
             </Press>
