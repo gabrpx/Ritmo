@@ -60,7 +60,7 @@ export function NotaScreen({ receiptId }: { receiptId: string }) {
   const confirmed = receipt.status === 'confirmed';
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 12 }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 12 }} showsVerticalScrollIndicator={false}>
       <View style={styles.row}>
         <Press onPress={back} accessibilityLabel="Voltar">
           <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.8)', alignItems: 'center', justifyContent: 'center', ...theme.shadow }}>
