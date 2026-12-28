@@ -50,7 +50,7 @@ function ItemRow({ item, large = false }: { item: ShoppingItem; large?: boolean 
 }
 
 export function ComprasScreen() {
-  const { lists, items, addItem, receipts } = useRitmo();
+  const { lists, items, addItem, receipts, householdId } = useRitmo();
   const { go, showToast } = useNav();
   const [listId, setListId] = useState('mercado');
   const [query, setQuery] = useState('');
@@ -69,7 +69,7 @@ export function ComprasScreen() {
   const addFromCatalog = (p: CatalogProduct) => {
     addItem({ name: p.name, category: p.category, unit: p.defaultUnit, listId, productId: p.id });
     setQuery('');
-    showToast(`${p.name} entrou na lista. Ana foi avisada.`);
+    showToast(`${p.name} entrou na lista.`);
   };
   const addCustom = () => {
     if (!query.trim()) return;
@@ -79,7 +79,7 @@ export function ComprasScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
       <Text style={styles.h1}>Compras</Text>
 
       <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -104,7 +104,7 @@ export function ComprasScreen() {
             </Text>
             <Text style={styles.sub}>Sem preço estimado — preço só o real, da nota.</Text>
           </View>
-          <Pill label="Ao vivo" tone="green" />
+          {householdId ? <Pill label="Ao vivo" tone="green" /> : null}
         </View>
         <View style={{ marginTop: 12 }}>
           <ProgressBar value={listItems.length ? inCart.length / listItems.length : 0} />
@@ -185,6 +185,7 @@ export function ComprasScreen() {
 export function MercadoScreen({ listId }: { listId: string }) {
   const items = useRitmo((s) => s.items);
   const receipts = useRitmo((s) => s.receipts);
+  const householdId = useRitmo((s) => s.householdId);
   const { back, go, showToast } = useNav();
   const listItems = items.filter((i) => i.listId === listId && i.status !== 'bought');
   const missing = listItems.filter((i) => i.status === 'missing');
@@ -197,7 +198,7 @@ export function MercadoScreen({ listId }: { listId: string }) {
   const pendingReceipt = receipts.find((r) => r.status === 'pending_review');
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 12 }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 60, gap: 12 }} showsVerticalScrollIndicator={false}>
       <View style={styles.row}>
         <Press onPress={back} accessibilityLabel="Voltar">
           <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.8)', alignItems: 'center', justifyContent: 'center', ...theme.shadow }}>
@@ -208,7 +209,7 @@ export function MercadoScreen({ listId }: { listId: string }) {
           <Text style={[styles.h1, { fontSize: 26 }]}>Modo mercado</Text>
           <Text style={styles.sub}>Faltam {missing.length} itens · {inCart.length} no carrinho</Text>
         </View>
-        <Pill label="Ao vivo" tone="green" />
+        {householdId ? <Pill label="Ao vivo" tone="green" /> : null}
       </View>
       <ProgressBar value={listItems.length ? inCart.length / listItems.length : 0} height={9} />
 
@@ -243,7 +244,7 @@ export function ItemDetailSheet() {
 
   return (
     <Sheet visible onClose={() => openItem(null)}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         <View style={styles.row}>
           <CategoryTile category={item.category} size={54} />
           <View style={styles.grow}>
