@@ -1,0 +1,1995 @@
+{
+  "version": 1,
+  "locale": "pt-BR",
+  "note": "Generic brandless catalog seed. Extend by category; synonyms and per-product icons added during production.",
+  "categories": [
+    "Hortifruti",
+    "Mercearia",
+    "Frios e laticínios",
+    "Padaria",
+    "Bebidas",
+    "Limpeza",
+    "Higiene e beleza",
+    "Casa e utilidades",
+    "Pet",
+    "Farmácia"
+  ],
+  "items": [
+    {
+      "id": "alface",
+      "name": "Alface",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "batata",
+      "name": "Batata",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "batata-doce",
+      "name": "Batata-doce",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "beterraba",
+      "name": "Beterraba",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "cebola",
+      "name": "Cebola",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "cenoura",
+      "name": "Cenoura",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "chuchu",
+      "name": "Chuchu",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "couve",
+      "name": "Couve",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "gengibre",
+      "name": "Gengibre",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "laranja",
+      "name": "Laranja",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "limao",
+      "name": "Limão",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "maca",
+      "name": "Maçã",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "mamao",
+      "name": "Mamão",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "manga",
+      "name": "Manga",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "melancia",
+      "name": "Melancia",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "morango",
+      "name": "Morango",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "pepino",
+      "name": "Pepino",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "pimentao",
+      "name": "Pimentão",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "repolho",
+      "name": "Repolho",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "rucula",
+      "name": "Rúcula",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "tomate",
+      "name": "Tomate",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "uva",
+      "name": "Uva",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "abacaxi",
+      "name": "Abacaxi",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "abobora",
+      "name": "Abóbora",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "alho",
+      "name": "Alho",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "coentro",
+      "name": "Coentro",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "cebolinha",
+      "name": "Cebolinha",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "abacate",
+      "name": "Abacate",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "pera",
+      "name": "Pera",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "kiwi",
+      "name": "Kiwi",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "maracuja",
+      "name": "Maracujá",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "goiaba",
+      "name": "Goiaba",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "berinjela",
+      "name": "Berinjela",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "abobrinha",
+      "name": "Abobrinha",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "vagem",
+      "name": "Vagem",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "milho-verde",
+      "name": "Milho verde",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "mandioca",
+      "name": "Mandioca",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "inhame",
+      "name": "Inhame",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "quiabo",
+      "name": "Quiabo",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "alface-americana",
+      "name": "Alface americana",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "tomate-cereja",
+      "name": "Tomate cereja",
+      "category": "Hortifruti",
+      "icon": "leaf",
+      "defaultUnit": "kg",
+      "synonyms": []
+    },
+    {
+      "id": "arroz",
+      "name": "Arroz",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "arroz-integral",
+      "name": "Arroz integral",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "feijao-carioca",
+      "name": "Feijão carioca",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "feijao-preto",
+      "name": "Feijão preto",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "macarrao",
+      "name": "Macarrão",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "macarrao-parafuso",
+      "name": "Macarrão parafuso",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "farinha-de-trigo",
+      "name": "Farinha de trigo",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "farinha-de-mandioca",
+      "name": "Farinha de mandioca",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "fuba",
+      "name": "Fubá",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "acucar",
+      "name": "Açúcar",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "acucar-mascavo",
+      "name": "Açúcar mascavo",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sal",
+      "name": "Sal",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cafe",
+      "name": "Café",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cha",
+      "name": "Chá",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "oleo-de-soja",
+      "name": "Óleo de soja",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "azeite",
+      "name": "Azeite",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "vinagre",
+      "name": "Vinagre",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "molho-de-tomate",
+      "name": "Molho de tomate",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "extrato-de-tomate",
+      "name": "Extrato de tomate",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "milho-em-lata",
+      "name": "Milho em lata",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "ervilha-em-lata",
+      "name": "Ervilha em lata",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "atum-em-lata",
+      "name": "Atum em lata",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sardinha-em-lata",
+      "name": "Sardinha em lata",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "aveia",
+      "name": "Aveia",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "granola",
+      "name": "Granola",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "biscoito",
+      "name": "Biscoito",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "bolacha",
+      "name": "Bolacha",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "torrada",
+      "name": "Torrada",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pao-de-forma",
+      "name": "Pão de forma",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "leite-em-po",
+      "name": "Leite em pó",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "achocolatado",
+      "name": "Achocolatado",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "mel",
+      "name": "Mel",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "geleia",
+      "name": "Geleia",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "amendoim",
+      "name": "Amendoim",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "castanha",
+      "name": "Castanha",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pipoca",
+      "name": "Pipoca",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "fermento",
+      "name": "Fermento",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "bicarbonato",
+      "name": "Bicarbonato",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "tempero-pronto",
+      "name": "Tempero pronto",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "colorau",
+      "name": "Colorau",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "acafrao",
+      "name": "Açafrão",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "paprica",
+      "name": "Páprica",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "oregano",
+      "name": "Orégano",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pimenta-do-reino",
+      "name": "Pimenta-do-reino",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "canela",
+      "name": "Canela",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "coco-ralado",
+      "name": "Coco ralado",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "leite-condensado",
+      "name": "Leite condensado",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "creme-de-leite",
+      "name": "Creme de leite",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "maionese",
+      "name": "Maionese",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "mostarda",
+      "name": "Mostarda",
+      "category": "Mercearia",
+      "icon": "package",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "leite",
+      "name": "Leite",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "leite-desnatado",
+      "name": "Leite desnatado",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "iogurte-natural",
+      "name": "Iogurte natural",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "iogurte-grego",
+      "name": "Iogurte grego",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "queijo-mucarela",
+      "name": "Queijo muçarela",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "queijo-coalho",
+      "name": "Queijo coalho",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "queijo-parmesao",
+      "name": "Queijo parmesão",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "requeijao",
+      "name": "Requeijão",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "manteiga",
+      "name": "Manteiga",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "margarina",
+      "name": "Margarina",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "ovos",
+      "name": "Ovos",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "presunto",
+      "name": "Presunto",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "peito-de-peru",
+      "name": "Peito de peru",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "mortadela",
+      "name": "Mortadela",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "linguica",
+      "name": "Linguiça",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "salsicha",
+      "name": "Salsicha",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "frango-inteiro",
+      "name": "Frango inteiro",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "peito-de-frango",
+      "name": "Peito de frango",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "coxa-de-frango",
+      "name": "Coxa de frango",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "carne-moida",
+      "name": "Carne moída",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "carne-para-bife",
+      "name": "Carne para bife",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "carne-para-panela",
+      "name": "Carne para panela",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "costela",
+      "name": "Costela",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "peixe",
+      "name": "Peixe",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "camarao",
+      "name": "Camarão",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "hamburguer",
+      "name": "Hambúrguer",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "nuggets",
+      "name": "Nuggets",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pizza-congelada",
+      "name": "Pizza congelada",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "batata-congelada",
+      "name": "Batata congelada",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "polpa-de-fruta",
+      "name": "Polpa de fruta",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sorvete",
+      "name": "Sorvete",
+      "category": "Frios e laticínios",
+      "icon": "milk",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pao-frances",
+      "name": "Pão francês",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pao-de-queijo",
+      "name": "Pão de queijo",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "bolo",
+      "name": "Bolo",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "croissant",
+      "name": "Croissant",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sonho",
+      "name": "Sonho",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "biscoito-de-polvilho",
+      "name": "Biscoito de polvilho",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "rosquinha",
+      "name": "Rosquinha",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pao-integral",
+      "name": "Pão integral",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "brioche",
+      "name": "Brioche",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "tapioca",
+      "name": "Tapioca",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cuscuz-de-milho",
+      "name": "Cuscuz de milho",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "beiju",
+      "name": "Beiju",
+      "category": "Padaria",
+      "icon": "croissant",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "agua-mineral",
+      "name": "Água mineral",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "agua-com-gas",
+      "name": "Água com gás",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "suco-de-laranja",
+      "name": "Suco de laranja",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "suco-de-uva",
+      "name": "Suco de uva",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "refrigerante",
+      "name": "Refrigerante",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "refrigerante-zero",
+      "name": "Refrigerante zero",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "energetico",
+      "name": "Energético",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "agua-de-coco",
+      "name": "Água de coco",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cha-gelado",
+      "name": "Chá gelado",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cerveja",
+      "name": "Cerveja",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "vinho",
+      "name": "Vinho",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "espumante",
+      "name": "Espumante",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "polpa-para-suco",
+      "name": "Polpa para suco",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "xarope",
+      "name": "Xarope",
+      "category": "Bebidas",
+      "icon": "cup-soda",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "detergente",
+      "name": "Detergente",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sabao-em-po",
+      "name": "Sabão em pó",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sabao-liquido",
+      "name": "Sabão líquido",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "amaciante",
+      "name": "Amaciante",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "agua-sanitaria",
+      "name": "Água sanitária",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "desinfetante",
+      "name": "Desinfetante",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "limpador-multiuso",
+      "name": "Limpador multiuso",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "limpa-vidros",
+      "name": "Limpa-vidros",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "esponja",
+      "name": "Esponja",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pano-de-chao",
+      "name": "Pano de chão",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pano-de-prato",
+      "name": "Pano de prato",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "saco-de-lixo",
+      "name": "Saco de lixo",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "papel-toalha",
+      "name": "Papel toalha",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "alcool",
+      "name": "Álcool",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "alcool-em-gel",
+      "name": "Álcool em gel",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sabao-em-barra",
+      "name": "Sabão em barra",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "tira-manchas",
+      "name": "Tira-manchas",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "inseticida",
+      "name": "Inseticida",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "vela",
+      "name": "Vela",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "fosforo",
+      "name": "Fósforo",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "isqueiro",
+      "name": "Isqueiro",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pilha",
+      "name": "Pilha",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "lampada",
+      "name": "Lâmpada",
+      "category": "Limpeza",
+      "icon": "spray-can",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "papel-higienico",
+      "name": "Papel higiênico",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "sabonete",
+      "name": "Sabonete",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "shampoo",
+      "name": "Shampoo",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "condicionador",
+      "name": "Condicionador",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "creme-dental",
+      "name": "Creme dental",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "escova-de-dentes",
+      "name": "Escova de dentes",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "fio-dental",
+      "name": "Fio dental",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "desodorante",
+      "name": "Desodorante",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "protetor-solar",
+      "name": "Protetor solar",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "hidratante",
+      "name": "Hidratante",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "algodao",
+      "name": "Algodão",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cotonete",
+      "name": "Cotonete",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "absorvente",
+      "name": "Absorvente",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "lenco-umedecido",
+      "name": "Lenço umedecido",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "barbeador",
+      "name": "Barbeador",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "creme-de-barbear",
+      "name": "Creme de barbear",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "perfume",
+      "name": "Perfume",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "esmalte",
+      "name": "Esmalte",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "removedor-de-esmalte",
+      "name": "Removedor de esmalte",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "fralda",
+      "name": "Fralda",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pomada-para-assadura",
+      "name": "Pomada para assadura",
+      "category": "Higiene e beleza",
+      "icon": "sparkles",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "vassoura",
+      "name": "Vassoura",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "rodo",
+      "name": "Rodo",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pa-de-lixo",
+      "name": "Pá de lixo",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pegador-de-roupa",
+      "name": "Pegador de roupa",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "varal",
+      "name": "Varal",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "balde",
+      "name": "Balde",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "bacia",
+      "name": "Bacia",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "pote-hermetico",
+      "name": "Pote hermético",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "papel-aluminio",
+      "name": "Papel alumínio",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "filme-plastico",
+      "name": "Filme plástico",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "guardanapo",
+      "name": "Guardanapo",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "copo-descartavel",
+      "name": "Copo descartável",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "prato-descartavel",
+      "name": "Prato descartável",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "talher-descartavel",
+      "name": "Talher descartável",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "toalha-de-banho",
+      "name": "Toalha de banho",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "lencol",
+      "name": "Lençol",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "fronha",
+      "name": "Fronha",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "travesseiro",
+      "name": "Travesseiro",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cobertor",
+      "name": "Cobertor",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "tapete",
+      "name": "Tapete",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "cortina",
+      "name": "Cortina",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "panela",
+      "name": "Panela",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "frigideira",
+      "name": "Frigideira",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "forma-de-bolo",
+      "name": "Forma de bolo",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "faca",
+      "name": "Faca",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "tabua-de-corte",
+      "name": "Tábua de corte",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "garrafa-termica",
+      "name": "Garrafa térmica",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "jarra",
+      "name": "Jarra",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "caneca",
+      "name": "Caneca",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "prato",
+      "name": "Prato",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "copo-de-vidro",
+      "name": "Copo de vidro",
+      "category": "Casa e utilidades",
+      "icon": "home",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "racao-para-cachorro",
+      "name": "Ração para cachorro",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "racao-para-gato",
+      "name": "Ração para gato",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "areia-para-gato",
+      "name": "Areia para gato",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "petisco-para-cachorro",
+      "name": "Petisco para cachorro",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "petisco-para-gato",
+      "name": "Petisco para gato",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "shampoo-pet",
+      "name": "Shampoo pet",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "coleira",
+      "name": "Coleira",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "guia",
+      "name": "Guia",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "saco-higienico-pet",
+      "name": "Saco higiênico pet",
+      "category": "Pet",
+      "icon": "paw-print",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "analgesico",
+      "name": "Analgésico",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "antitermico",
+      "name": "Antitérmico",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "anti-inflamatorio",
+      "name": "Anti-inflamatório",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "antialergico",
+      "name": "Antialérgico",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "vitamina",
+      "name": "Vitamina",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "termometro",
+      "name": "Termômetro",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "curativo",
+      "name": "Curativo",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "gaze",
+      "name": "Gaze",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "esparadrapo",
+      "name": "Esparadrapo",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "soro-fisiologico",
+      "name": "Soro fisiológico",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "repelente",
+      "name": "Repelente",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    },
+    {
+      "id": "protetor-labial",
+      "name": "Protetor labial",
+      "category": "Farmácia",
+      "icon": "pill",
+      "defaultUnit": "un",
+      "synonyms": []
+    }
+  ]
+}
