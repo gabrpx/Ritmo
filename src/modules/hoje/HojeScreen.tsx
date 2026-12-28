@@ -28,7 +28,7 @@ export function HojeScreen() {
   const dateLabel = new Date().toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'long' }).replace('.', '');
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
       <View style={[styles.row, { alignItems: 'flex-start', marginBottom: 4 }]}>
         <View style={styles.grow}>
           <Text style={styles.dateLabel}>{dateLabel}</Text>
@@ -72,11 +72,12 @@ export function HojeScreen() {
           <DayRing progress={progress} />
           <View style={styles.grow}>
             <Text style={{ fontSize: 17, fontWeight: '700', color: theme.text, letterSpacing: -0.3 }}>
-              {progress >= 1 ? 'Dia fechado. Vocês arrasaram.' : 'Vocês estão no ritmo'}
+              {todayItems.length === 0 ? 'Dia livre por aqui' : progress >= 1 ? 'Dia fechado. Vocês arrasaram.' : 'Vocês estão no ritmo'}
             </Text>
             <Text style={styles.sub}>
-              {done} de {todayItems.length} feitos hoje.
-              {todayItems.length - done > 0 ? ` Faltam ${todayItems.length - done}.` : ''}
+              {todayItems.length === 0
+                ? 'Nada marcado para hoje. Toque no + para criar a primeira tarefa.'
+                : `${done} de ${todayItems.length} feitos hoje.${todayItems.length - done > 0 ? ` Faltam ${todayItems.length - done}.` : ''}`}
             </Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
               {nextEvent ? <Pill label={`${nextEvent.time} · ${nextEvent.title}`} /> : null}
@@ -111,6 +112,9 @@ export function HojeScreen() {
             <Text style={{ fontSize: 13, fontWeight: '700', color: theme.graphite }}>Ver todas</Text>
           </Press>
         </View>
+        {openTasks.length === 0 ? (
+          <Text style={[styles.sub, { paddingVertical: 10 }]}>Nenhuma tarefa hoje. Crie em Lembretes ou pelo botão +.</Text>
+        ) : null}
         {openTasks.map((r, idx) => (
           <View key={r.id} style={[styles.row, { paddingVertical: 9 }, idx > 0 && { borderTopWidth: 1, borderTopColor: '#F0EDE6' }]}>
             <CheckCircle done={r.status === 'done'} onPress={() => toggleReminder(r.id)} />
@@ -137,9 +141,9 @@ export function HojeScreen() {
             </View>
             <View style={styles.grow}>
               <Text style={styles.title}>Mercado da semana</Text>
-              <Text style={styles.sub}>{inCart} de {mercado.length} no carrinho · Ana está comprando</Text>
+              <Text style={styles.sub}>{mercado.length === 0 ? 'Lista vazia — adicione o que falta em Compras.' : `${inCart} de ${mercado.length} no carrinho`}</Text>
             </View>
-            <Pill label="Ao vivo" tone="green" />
+            {householdId && mercado.length > 0 ? <Pill label="Ao vivo" tone="green" /> : null}
           </View>
           <View style={{ marginTop: 12 }}>
             <ProgressBar value={mercado.length ? inCart / mercado.length : 0} />
