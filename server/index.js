@@ -32,6 +32,23 @@ const server = http.createServer((req, res) => {
     return json(res, 200, { ok: true, service: 'ritmo', startedAt, now: new Date().toISOString() });
   }
 
+  if (url.pathname === '/privacidade') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ritmo — Política de Privacidade</title><style>body{font-family:system-ui,sans-serif;background:#F6F5F2;color:#1c1c1e;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6}h1{font-size:28px}h2{font-size:18px;margin-top:28px}</style></head><body>
+<h1>Ritmo — Política de Privacidade</h1>
+<p>Última atualização: 27 de dezembro de 2026.</p>
+<p>O Ritmo é um aplicativo de rotina compartilhada para duas pessoas: lembretes, listas de compras e organização do dia a dia.</p>
+<h2>Dados que coletamos</h2>
+<p>Ao entrar com sua conta Google, recebemos seu nome, e-mail e foto de perfil, usados apenas para identificar você dentro da sua casa compartilhada. Os dados que você cria no app (lembretes, itens de compra, despesas registradas) ficam armazenados no Supabase, com regras de acesso que limitam a leitura aos membros da sua casa. Dados marcados como privados só são visíveis para você.</p>
+<h2>Como usamos</h2>
+<p>Usamos seus dados somente para operar o aplicativo: sincronizar entre os aparelhos dos membros da casa e enviar notificações que você autorizar. Não vendemos dados, não exibimos anúncios e não compartilhamos suas informações com terceiros além dos provedores de infraestrutura (Supabase e Google para autenticação).</p>
+<h2>Exclusão</h2>
+<p>Você pode sair da casa compartilhada a qualquer momento pelo aplicativo e solicitar a exclusão dos seus dados pelo e-mail de contato abaixo.</p>
+<h2>Contato</h2>
+<p>gabs99716@gmail.com</p>
+</body></html>`);
+  }
+
   if (url.pathname === '/api/poll') {
     // Polling relay: app calls every 15s while active (same cadence as the
     // Supabase pull). Returns server time + poll stats; `since` is echoed so
