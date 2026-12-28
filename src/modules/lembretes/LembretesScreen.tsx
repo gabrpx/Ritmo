@@ -102,11 +102,11 @@ export function LembretesScreen() {
     if (!parsed || !parsed.title) return;
     addReminder({ title: parsed.title, date: parsed.date, time: parsed.time, kind: parsed.time ? 'event' : 'task' });
     setQuick('');
-    showToast('Lembrete criado. Ana foi avisada.');
+    showToast('Lembrete criado.');
   };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, paddingBottom: 130, gap: 12 }} showsVerticalScrollIndicator={false}>
       <View style={styles.row}>
         <Text style={[styles.h1, styles.grow]}>Lembretes</Text>
         <Press onPress={() => go({ name: 'calendario' })} accessibilityLabel="Abrir calendário do mês">
@@ -276,7 +276,7 @@ export function ReminderDetailSheet() {
 
   return (
     <Sheet visible onClose={() => openReminder(null)}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         <Text style={{ fontSize: 22, fontWeight: '800', letterSpacing: -0.5, color: theme.text }}>{reminder.title}</Text>
         {reminder.note ? <Text style={[styles.sub, { fontSize: 14, marginTop: 6 }]}>{reminder.note}</Text> : null}
         <View style={{ marginTop: 12 }}>
@@ -302,7 +302,7 @@ export function ReminderDetailSheet() {
 
         <PrimaryButton
           label={reminder.status === 'done' ? 'Reabrir' : 'Concluir'}
-          onPress={() => { toggleReminder(reminder.id); openReminder(null); showToast(reminder.status === 'done' ? 'Lembrete reaberto.' : 'Feito. Ana foi avisada.'); }}
+          onPress={() => { toggleReminder(reminder.id); openReminder(null); showToast(reminder.status === 'done' ? 'Lembrete reaberto.' : 'Feito.'); }}
         />
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <View style={{ flex: 1 }}>
